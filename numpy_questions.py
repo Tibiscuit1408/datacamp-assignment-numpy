@@ -39,8 +39,17 @@ def max_index(X):
     """
     i = 0
     j = 0
-
-    # TODO
+    
+    if type(X)!=np.ndarray: raise ValueError("X should be an ndarray")
+    if X.ndim!=2: raise ValueError("X should be in 2d")
+    
+    max_X=0
+    for i2 in range(X.shape[0]):
+        for j2 in range(X.shape[1]):
+            if X[i2,j2]>max_X:
+                max_X = X[i2,j2]
+                i=i2
+                j=j2
 
     return i, j
 
@@ -62,6 +71,10 @@ def wallis_product(n_terms):
     pi : float
         The approximation of order `n_terms` of pi using the Wallis product.
     """
-    # XXX : The n_terms is an int that corresponds to the number of
-    # terms in the product. For example 10000.
-    return 0.
+    approx=1
+    
+    for n in range(1,n_terms+1):
+       new = (2*n/(2*n-1))*(2*n/(2*n+1)) 
+       approx*=new
+        
+    return 2*approx
